@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de Productos{% endblock %}
+
+{% block content %}
+
+<h2>Catálogo de Productos</h2>
+
+<a href="{{ url_for('home') }}" class="btn btn-secondary mb-3">← Volver al Inicio</a>
+<div class="row">
+    {% for producto in productos %}
+    <div class="col-md-4 mb-3">
+    <div class="card">
+        {% if producto.imagen %}
+        <img src="{{ url_for('static', filename='uploads/' ~ producto.imagen) }}" 
+             class="card-img-top" 
+             alt="{{ producto.nombre }}" 
+             style="height: 200px; object-fit: cover; width: 100%;">
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title">{{ producto.nombre }}</h5>
+            <p class="card-text">{{ producto.descripcion }}</p>
+            <p class="card-text"><strong>Precio:</strong> {{ producto.precio }} Bs.</p>
+        </div>
+    </div>
+</div>
+
+    {% endfor %}
+</div>
+{% endblock %}

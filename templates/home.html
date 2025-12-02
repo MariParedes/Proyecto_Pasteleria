@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Mi Pastelería{% endblock %}
+
+{% block content %}
+
+<!-- Banner -->
+<section class="banner text-center text-white d-flex align-items-center justify-content-center" style="height: 70vh; background-image: url('{{ url_for('static', filename='images/cabecera.jpg') }}'); background-size: cover; background-position: center; position: relative;">
+    <div style="background-color: rgba(0,0,0,0.5); padding: 30px; border-radius: 10px;">
+        <h1 class="display-4">Bienvenidos a Mi Pastelería </h1>
+        <p class="lead">Deliciosos pasteles y postres hechos con amor y pasión.</p>
+        <a href="{{ url_for('catalogo') }}" class="btn btn-primary btn-lg mt-3">Ver nuestros productos</a>
+    </div>
+</section>
+
+<!-- Productos Destacados - Carousel -->
+<section class="container my-5">
+    <h2 class="text-center mb-4">Productos Destacados</h2>
+
+    <div id="productosCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="{{ url_for('static', filename='images/4.jpg') }}" class="d-block w-100" style="height: 300px; object-fit: cover;" alt="Pastel 1">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Pastel de Chocolate</h5>
+                    <p>Exquisito sabor con chocolate premium.</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="{{ url_for('static', filename='images/5.jpg') }}" class="d-block w-100" style="height: 300px; object-fit: cover;" alt="Torta de Fresas">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Torta de Fresas</h5>
+                    <p>Fresca, dulce y natural.</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="{{ url_for('static', filename='images/6.jpg') }}" class="d-block w-100" style="height: 300px; object-fit: cover;" alt="Postres Variados">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Postres Variados</h5>
+                    <p>Pequeñas delicias para cada ocasión.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#productosCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#productosCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+    </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- Ubicación y Contacto -->
+<section class="container my-5">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <h3>Ubicación</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30605.649107327572!2d-68.22874546051027!3d-16.490410945973103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915edf4dda58c4db%3A0x9aaecccebb24c588!2sLate%20cafeter%C3%ADa%20y%20pasteler%C3%ADa!5e0!3m2!1ses!2sbo!4v1764705476157!5m2!1ses!2sbo" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="col-md-6">
+            <h3>Contáctanos</h3>
+            <ul class="list-unstyled">
+                <li><strong>Email:</strong> pasteleriastefy@gmail.com</li>
+                <li><strong>Teléfono:</strong> +591 78948640</li>
+                <li><strong>WhatsApp:</strong> +591 78948640</li>
+            </ul>
+            <h4>Síguenos en redes:</h4>
+            <a href="#" class="btn btn-primary btn-sm">Facebook</a>
+            <a href="#" class="btn btn-danger btn-sm">Instagram</a>
+            <a href="#" class="btn btn-success btn-sm">WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

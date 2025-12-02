@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Nuevo Pedido{% endblock %}
+
+{% block content %}
+<h1>Nuevo Pedido</h1>
+
+<form method="POST" id="pedidoForm">
+    <div class="mb-3">
+        <label>Cliente:</label>
+        <select name="cliente_id" class="form-select" required>
+            {% for cliente in clientes %}
+                <option value="{{ cliente.id }}">{{ cliente.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Usuario:</label>
+        <select name="usuario_id" class="form-select" required>
+            {% for usuario in usuarios %}
+                <option value="{{ usuario.id }}">{{ usuario.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Estado:</label>
+        <select name="estado_id" class="form-select" required>
+            {% for estado in estados %}
+                <option value="{{ estado.id }}">{{ estado.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <h4>Productos</h4>
+    <table class="table table-bordered" id="tablaProductos">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <div class="mb-3">
+        <label>Agregar producto:</label>
+        <select id="selectProducto" class="form-select">
+            <option value="">-- Seleccionar --</option>
+            {% for producto in productos %}
+                <option value="{{ producto.id }}" data-precio="{{ producto.precio }}">{{ producto.nombre }}</option>
+            {% endfor %}
+        </select>
+        <button type="button" class="btn btn-secondary mt-2" id="agregarProducto">Agregar</button>
+    </div>
+
+    <h5>Total: $<span id="total">0.00</span></h5>
+
+    <button type="submit" class="btn btn-success mt-3">Guardar Pedido</button>
+</form>
+
+<script>
+const productos = {};
+const tabla = document.getElementById("tablaProductos").getElementsByTagName("tbody")[0];
+const totalSpan = document.getElementById("total");
+
+document.getElementById("agregarProducto").addEventListener("click", () => {
+    const select = document.getElementById("selectProducto");
+    const id = select.value;
+    const nombre = select.options[select.selectedIndex].text;
+    const precio = parseFloat(select.options[select.selectedIndex].dataset.precio);
+
+    if (!id) return;
+    if (productos[id]) return alert("Producto ya agregado");
+
+    productos[id] = {nombre, precio, cantidad: 1};
+
+    const row = tabla.insertRow();
+    row.setAttribute("data-id", id);
+
+    row.insertCell(0).innerText = nombre;
+    row.insertCell(1).innerText = precio.toFixed(2);
+    const cantidadCell = row.insertCell(2);
+    const inputCantidad = document.createElement("input");
+    inputCantidad.type = "number";
+    inputCantidad.value = 1;
+    inputCantidad.min = 1;
+    inputCantidad.classList.add("form-control");
+    cantidadCell.appendChild(inputCantidad);
+
+    const subtotalCell = row.insertCell(3);
+    subtotalCell.innerText = precio.toFixed(2);
+
+    const actionCell = row.insertCell(4);
+    const btnEliminar = document.createElement("button");
+    btnEliminar.type = "button";
+    btnEliminar.classList.add("btn", "btn-danger");
+    btnEliminar.innerText = "Eliminar";
+    actionCell.appendChild(btnEliminar);
+
+    inputCantidad.addEventListener("input", () => {
+        const qty = parseInt(inputCantidad.value) || 0;
+        productos[id].cantidad = qty;
+        subtotalCell.innerText = (productos[id].precio * qty).toFixed(2);
+        actualizarTotal();
+    });
+
+    btnEliminar.addEventListener("click", () => {
+        delete productos[id];
+        tabla.deleteRow(row.rowIndex - 1);
+        actualizarTotal();
+    });
+
+    actualizarTotal();
+});
+
+function actualizarTotal() {
+    let total = 0;
+    Object.values(productos).forEach(p => total += p.precio * p.cantidad);
+    totalSpan.innerText = total.toFixed(2);
+}
+
+// Antes de enviar el formulario, agregamos inputs ocultos con cantidades
+document.getElementById("pedidoForm").addEventListener("submit", function(e) {
+    Object.keys(productos).forEach(id => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "cantidad_" + id;
+        input.value = productos[id].cantidad;
+        this.appendChild(input);
+    });
+});
+</script>
+{% endblock %}

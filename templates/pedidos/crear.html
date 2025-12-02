@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Nuevo Pedido{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Crear Nuevo Pedido</h2>
+    <hr>
+
+    <form action="{{ url_for('pedido.guardar') }}" method="POST">
+
+        <div class="mb-3">
+            <label>Cliente:</label>
+            <select name="cliente_id" class="form-select" required>
+                <option value="">Seleccione un cliente</option>
+                {% for c in clientes %}
+                <option value="{{ c.id }}">{{ c.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Estado:</label>
+            <select name="estado_id" class="form-select" required>
+                {% for e in estados %}
+                <option value="{{ e.id }}">{{ e.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Atendido por (Usuario):</label>
+            <select name="usuario_id" class="form-select" required>
+                {% for u in usuarios %}
+                <option value="{{ u.id }}">{{ u.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="btn btn-primary">Crear Pedido</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Pedidos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Listado de Pedidos</h2>
+        <a href="{{ url_for('pedido.crear') }}" class="btn btn-primary">Nuevo Pedido</a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Total (Bs.)</th>
+                <th>Estado</th>
+                <th>Usuario</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in pedidos %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.cliente.nombre }}</td>
+                <td>{{ p.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td>{{ "%.2f"|format(p.total) }}</td>
+                <td>{{ p.estado.nombre }}</td>
+                <td>{{ p.usuario.nombre }}</td>
+                <td>
+                    <a href="{{ url_for('pedido.detalles', pedido_id=p.id) }}" class="btn btn-sm btn-info">Detalles</a>
+
+                    <form action="{{ url_for('pedido.eliminar', id=p.id) }}" method="get" style="display:inline;">
+                        <button onclick="return confirm('¿Eliminar pedido?')" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

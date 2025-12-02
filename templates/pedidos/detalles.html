@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Detalles del Pedido{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Pedido N° {{ pedido.id }}</h2>
+    <p><strong>Cliente:</strong> {{ pedido.cliente.nombre }}</p>
+    <p><strong>Total:</strong> {{ "%.2f"|format(pedido.total) }} Bs</p>
+
+    <hr>
+
+    <!-- AGREGAR PRODUCTO -->
+    <h4>Agregar producto</h4>
+
+    <form action="{{ url_for('pedido.agregar_detalle') }}" method="POST" class="row g-3">
+
+        <input type="hidden" name="pedido_id" value="{{ pedido.id }}">
+
+        <div class="col-md-6">
+            <label>Producto:</label>
+            <select name="producto_id" class="form-select" required>
+                <option value="">Seleccione</option>
+                {% for p in productos %}
+                <option value="{{ p.id }}">{{ p.nombre }} — Bs. {{ p.precio }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label>Cantidad:</label>
+            <input type="number" name="cantidad" min="1" class="form-control" required>
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end">
+            <button class="btn btn-success w-100">Agregar</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <!-- LISTA DE DETALLES -->
+    <h4>Detalles del pedido</h4>
+
+    <table class="table table-bordered mt-2">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for d in detalles %}
+            <tr>
+                <td>{{ d.producto.nombre }}</td>
+                <td>{{ d.cantidad }}</td>
+                <td>{{ "%.2f"|format(d.subtotal) }}</td>
+                <td>
+                    <a href="{{ url_for('pedido.eliminar_detalle', id=d.id) }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Eliminar este producto del pedido?');">
+                       Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+    <a href="{{ url_for('pedido.index') }}" class="btn btn-secondary mt-3">Volver</a>
+
+</div>
+{% endblock %}

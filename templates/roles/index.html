@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Roles{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Roles</h1>
+    <a href="{{ url_for('rol.create') }}" class="btn btn-primary mb-3">Agregar Rol</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rol in roles %}
+            <tr>
+                <td>{{ rol.id }}</td>
+                <td>{{ rol.nombre }}</td>
+                <td>
+                    <a href="{{ url_for('rol.edit', id=rol.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                    <form action="{{ url_for('rol.delete', id=rol.id) }}" method="POST" style="display:inline-block;">
+                        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

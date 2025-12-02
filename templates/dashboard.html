@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Panel de Control{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Bienvenido, {{ nombre }} 👋</h2>
+
+    <div class="row">
+
+        <!-- Usuarios -->
+        <div class="col-md-3 mb-3">
+            <a href="{{ url_for('usuario.index') }}" class="text-decoration-none">
+                <div class="card text-center p-3 shadow">
+                    <h5>Usuarios</h5>
+                </div>
+            </a>
+        </div>
+
+        <!-- Clientes -->
+        <div class="col-md-3 mb-3">
+            <a href="{{ url_for('cliente.index') }}" class="text-decoration-none">
+                <div class="card text-center p-3 shadow">
+                    <h5>Clientes</h5>
+                </div>
+            </a>
+        </div>
+
+        <!-- Productos -->
+        <div class="col-md-3 mb-3">
+            <a href="{{ url_for('producto.index') }}" class="text-decoration-none">
+                <div class="card text-center p-3 shadow">
+                    <h5>Productos</h5>
+                </div>
+            </a>
+        </div>
+
+        <!-- Pedidos -->
+        <div class="col-md-3 mb-3">
+            <a href="{{ url_for('pedido.index') }}" class="text-decoration-none">
+                <div class="card text-center p-3 shadow">
+                    <h5>Pedidos</h5>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
